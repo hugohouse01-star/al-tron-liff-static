@@ -371,7 +371,7 @@
 // === 配置 =============================================================
 var LIFF_ID = '2010088139-PM556AZ4';
 var GAS_URL = 'https://script.google.com/macros/s/AKfycbzbCn4L5zHXZREPRqS1Yq07NxX3iYHocuOVIpKc7gVcP6my8jLE8yMkA3tWWUG7qgobQA/exec';
-var APP_VERSION = 'static-1.0.33';  // v1.0.538 配套:主管卡片婚假使用期限提醒。v1.0.536 配套:主管卡片餘額列、親屬欄位、假別與角色名稱修正。v1.0.525 配套:證明可以放多個檔(最多 10 個、每個 10 MB);補證明改成追加;還沒覆核通過可以拿掉;歷程看得到自己傳的檔
+var APP_VERSION = 'static-1.0.34';  // v1.0.539 配套:需證明假別直接准假要理由、退回補件給新期限、延長補件期限（含通知連結 ?ext=）。舊註：  // v1.0.538 配套:主管卡片婚假使用期限提醒。v1.0.536 配套:主管卡片餘額列、親屬欄位、假別與角色名稱修正。v1.0.525 配套:證明可以放多個檔(最多 10 個、每個 10 MB);補證明改成追加;還沒覆核通過可以拿掉;歷程看得到自己傳的檔
 // ======================================================================
 
 // 1.11y.24：warmup ping — 在 LIFF SDK init 同時觸發 GAS 預熱
@@ -522,10 +522,24 @@ var I18N_DICTS = {
     'pending.btn.verify': '為證',
     'pending.btn.rejectProof': '退證明',
     'pending.btn.waiveApprove': '免證明准假',
+    'pending.btn.approveWaive': '直接准假（填理由）',
+    'pending.waiveReasonPrompt': '這個假別需要證明、還沒附。\n特殊狀況要直接准假，請填理由（會記在稽核紀錄）：',
+    'pending.waiveReasonRequired': '要直接准假一定要填理由；不然請按「暫予准假」讓同仁補件',
+    'pending.cond.defWork': '請假結束後第 3 個上班日；那天已經過了就用今天起第 3 個上班日（留空就用這個；自己填最晚今天起 30 天）',
+    'pending.newDeadlinePrompt': '新的補件期限（yyyy-mm-dd，不能早於今天、最晚今天起 30 天）：',
+    'pending.btn.extend': '📅 延長補件期限',
+    'pending.extendPrompt': '延長到哪一天？（yyyy-mm-dd，要比原本的期限晚，最多今天起 30 天）',
+    'pending.extendNote': '延長原因（必填）：',
+    'pending.extendDone': '補件期限已延長到',
+    'pending.badDate': '日期格式要是 yyyy-mm-dd',
+    'pending.extendNoteRequired': '延長一定要填原因',
+    'pending.extLoadFail': '待簽清單載入失敗，請稍後再點一次通知裡的連結',
+    'pf.needFile': '說明已存，但還沒附證明：要上傳檔案或填連結才算補件完成（期限到了沒補，普通病假會自動改為事假）',
+    'pending.extNotFound': '找不到這張單（可能已經補件、處理完，或你不是這張單的覆核者）',
     'pending.btn.rejectLeave': '退回',
     'pending.awaitProof': '待補件',
     'pending.btn.conditional': '暫予准假',
-    'pending.cond.prompt': '補件期限：輸入「幾天後」(數字) 或日期 yyyy-mm-dd\n預設假期結束+3天 = {def}',
+    'pending.cond.prompt': '補件期限：輸入「幾天後」(數字) 或日期 yyyy-mm-dd\n預設 = {def}',
     'pending.cond.notePrompt': '備註（可空）',
     'pending.cond.badInput': '請輸入天數或 yyyy-mm-dd 日期',
     'pending.cond.done': '✅ 已暫予准假，補件期限',
@@ -676,10 +690,24 @@ var I18N_DICTS = {
     'pending.btn.verify': 'Verify',
     'pending.btn.rejectProof': 'Reject proof',
     'pending.btn.waiveApprove': 'Approve (no proof)',
+    'pending.btn.approveWaive': 'Approve w/o proof (reason)',
+    'pending.waiveReasonPrompt': 'This leave type requires proof and none is attached.\nTo approve anyway, enter a reason (kept in the audit log):',
+    'pending.waiveReasonRequired': 'A reason is required; otherwise use Conditional so the employee uploads proof',
+    'pending.cond.defWork': '3rd working day after the leave ends; if that has passed, the 3rd working day from today (used when left blank; a date you enter can be at most 30 days ahead)',
+    'pending.newDeadlinePrompt': 'New proof deadline (yyyy-mm-dd, from today up to 30 days ahead):',
+    'pending.btn.extend': '📅 Extend proof deadline',
+    'pending.extendPrompt': 'Extend to which date? (yyyy-mm-dd, later than the current deadline, at most 30 days from today)',
+    'pending.extendNote': 'Reason for extending (required):',
+    'pending.extendDone': 'Proof deadline extended to',
+    'pending.badDate': 'Date must be yyyy-mm-dd',
+    'pending.extendNoteRequired': 'A reason is required to extend',
+    'pending.extLoadFail': 'Could not load pending items; please tap the link in the notice again later',
+    'pf.needFile': 'Your note is saved, but no proof is attached yet: upload a file or enter a link to count as submitted (sick leave without proof by the deadline is changed to personal leave)',
+    'pending.extNotFound': 'Request not found (proof may already be in, it may be closed, or you are not its reviewer)',
     'pending.btn.rejectLeave': 'Reject',
     'pending.awaitProof': 'Awaiting proof',
     'pending.btn.conditional': 'Conditional',
-    'pending.cond.prompt': 'Proof deadline: enter days (number) or a date yyyy-mm-dd\nDefault leave end + 3 days = {def}',
+    'pending.cond.prompt': 'Proof deadline: enter days (number) or a date yyyy-mm-dd\nDefault = {def}',
     'pending.cond.notePrompt': 'Note (optional)',
     'pending.cond.badInput': 'Enter a number of days or a yyyy-mm-dd date',
     'pending.cond.done': '✅ Conditionally approved, proof due',
@@ -829,11 +857,25 @@ var I18N_DICTS = {
     'pending.btn.reject': 'ปฏิเสธ',
     'pending.btn.verify': 'รับรอง',
     'pending.btn.waiveApprove': 'อนุมัติ (ไม่ต้องหลักฐาน)',
+    'pending.btn.approveWaive': 'อนุมัติไม่มีหลักฐาน (ระบุเหตุผล)',
+    'pending.waiveReasonPrompt': 'ประเภทการลานี้ต้องมีหลักฐาน และยังไม่มี\nหากจะอนุมัติเลย กรุณาระบุเหตุผล (บันทึกไว้ในประวัติ):',
+    'pending.waiveReasonRequired': 'ต้องระบุเหตุผล มิฉะนั้นกรุณาใช้อนุมัติชั่วคราวให้พนักงานส่งหลักฐาน',
+    'pending.cond.defWork': 'วันทำงานที่ 3 หลังสิ้นสุดการลา ถ้าผ่านไปแล้วใช้วันทำงานที่ 3 นับจากวันนี้ (ใช้ค่านี้ถ้าเว้นว่าง ถ้ากรอกเองไม่เกิน 30 วัน)',
+    'pending.newDeadlinePrompt': 'กำหนดส่งหลักฐานใหม่ (yyyy-mm-dd ตั้งแต่วันนี้ ไม่เกิน 30 วัน):',
+    'pending.btn.extend': '📅 ขยายกำหนดส่งหลักฐาน',
+    'pending.extendPrompt': 'ขยายถึงวันไหน? (yyyy-mm-dd ต้องหลังกำหนดเดิม ไม่เกิน 30 วันนับจากวันนี้)',
+    'pending.extendNote': 'เหตุผลที่ขยาย (จำเป็น):',
+    'pending.extendDone': 'ขยายกำหนดส่งหลักฐานเป็น',
+    'pending.badDate': 'วันที่ต้องเป็น yyyy-mm-dd',
+    'pending.extendNoteRequired': 'ต้องระบุเหตุผลในการขยาย',
+    'pending.extLoadFail': 'โหลดรายการรออนุมัติไม่สำเร็จ กรุณากดลิงก์ในข้อความอีกครั้งภายหลัง',
+    'pf.needFile': 'บันทึกข้อความแล้ว แต่ยังไม่มีหลักฐาน: ต้องอัปโหลดไฟล์หรือใส่ลิงก์จึงจะถือว่าส่งแล้ว (ลาป่วยที่ไม่ส่งภายในกำหนดจะถูกเปลี่ยนเป็นลากิจ)',
+    'pending.extNotFound': 'ไม่พบใบลานี้ (อาจส่งหลักฐานแล้ว ปิดไปแล้ว หรือคุณไม่ใช่ผู้ตรวจ)',
     'pending.btn.rejectLeave': 'ปฏิเสธ',
     'pending.awaitProof': 'รอหลักฐาน',
     'pending.btn.rejectProof': 'ปฏิเสธหลักฐาน',
     'pending.btn.conditional': 'อนุมัติชั่วคราว',
-    'pending.cond.prompt': 'กำหนดส่งหลักฐาน: ใส่จำนวนวัน หรือวันที่ yyyy-mm-dd\nค่าเริ่มต้น วันสิ้นสุดการลา +3 วัน = {def}',
+    'pending.cond.prompt': 'กำหนดส่งหลักฐาน: ใส่จำนวนวัน หรือวันที่ yyyy-mm-dd\nค่าเริ่มต้น = {def}',
     'pending.cond.notePrompt': 'หมายเหตุ (ไม่บังคับ)',
     'pending.cond.badInput': 'กรุณาใส่จำนวนวันหรือวันที่ yyyy-mm-dd',
     'pending.cond.done': '✅ อนุมัติชั่วคราวแล้ว กำหนดส่งหลักฐาน',
@@ -988,7 +1030,8 @@ var ACTION_MAP = {
   'webLiffTodayStatus':              { action: 'todayStatus',       params: ['idToken'] },
   'webLiffApprovalBundle':           { action: 'approvalBundle',    params: ['idToken'] },
   'webLiffApproveLeave':             { action: 'approveLeave',      params: ['idToken', 'requestId', 'decision', 'note', 'conditionalDeadline'] },
-  'webLiffProofReview':              { action: 'proofReview',       params: ['idToken', 'requestId', 'decision', 'note'] },
+  'webLiffProofReview':              { action: 'proofReview',       params: ['idToken', 'requestId', 'decision', 'note', 'newDeadline'] },
+  'webLiffProofExtendDeadline':      { action: 'proofExtend',       params: ['idToken', 'requestId', 'newDeadline', 'note'] },   // v1.0.539
   'webLiffUpdateProofData':          { action: 'updateProofData',   params: ['idToken', 'requestId', 'proofData'] },
   'webLiffUploadProofFile':          { action: 'uploadProofFile',   params: ['idToken', 'requestId', 'fileObj'] },
   'webLiffRemoveProofFile':          { action: 'removeProofFile',   params: ['idToken', 'requestId', 'fileId'] },   // v1.0.525
@@ -1107,10 +1150,12 @@ window.addEventListener('DOMContentLoaded', async function() {
       }
     }
     // 待簽：有簽核權限 或 fallback 才 fire approvalBundle
+    if (!(nv.showApprove || nv.fallback) && _liffDeepExtId()) alert(t('pending.extNotFound'));   // v1.0.539：沒有簽核權限的人點到延長連結 ⇒ 講清楚
     if (nv.showApprove || nv.fallback) {
       rpc('webLiffApprovalBundle', [SESSION.idToken]).then(function(abRes) {
         if (abRes && abRes.success && abRes.data) applyApprovalBundle(abRes.data);
-      }).catch(function(e) { dbg('approvalBundle fail: ' + (e && e.message || e)); });
+        if (_liffDeepExtId()) { if (abRes && abRes.success) _liffHandleDeepExt(); else alert(t('pending.extLoadFail')); }   // v1.0.539 B：主管從「補件即將到期」通知點進來 ⇒ 直接開延長期限
+      }).catch(function(e) { if (_liffDeepExtId()) alert(t('pending.extLoadFail')); dbg('approvalBundle fail: ' + (e && e.message || e)); });
     }
 
   } catch (e) {
@@ -1213,7 +1258,7 @@ var APPLY_LEAVE_TYPES = null;
 var APPLY_LEAVE_TYPES_LOADING = false;
 var ANNUAL_SPECIAL = false;  // v1.0.158：外籍特休特殊規則(0.5h 最小單位 + 可借支)
 var ANNUAL_WAIVE_ACTIVE = false;  // v1.0.264：後台「特休申請門檻臨時放寬」開啟中 → 前端也跳過提前天數/最少時數檢查
-var _LIFF_BUILD = 'static-1.0.33';  // build marker(強制 GitHub Pages 重新 build)
+var _LIFF_BUILD = 'static-1.0.34';  // build marker(強制 GitHub Pages 重新 build)
 var DELEGATE_LIST_LOADED = false;
 // v1.0.525：證明可以放多個檔（最多 10 個、每個 10 MB；伺服器會再擋一次）。拍照、選檔都加進清單，每個有 ✕。
 var PF_MAX_FILES = 10, PF_MAX_BYTES = 10 * 1024 * 1024;
@@ -2071,7 +2116,9 @@ function renderPending() {
     var days = Math.round((hours / 8) * 10) / 10;
     // v1.0.187：proof 卡分兩種 — submitted=待複審(通過/退回補件);pending_proof|rejected_at_review=待補件(免證明准假/退回整張假)
     var _awaitProof = (r._kind === 'proof' && (r.proofStatus === 'pending_proof' || r.proofStatus === 'rejected_at_review'));
-    var okBtnLabel = (r._kind === 'approve') ? t('pending.btn.approve') : (_awaitProof ? t('pending.btn.waiveApprove') : t('pending.btn.verify'));
+    // v1.0.539 A：需證明的假別、送單時沒附證明 ⇒ 直接准假要填理由；待補件的「免證明准假」也一樣
+    var _needWhy = (r._kind === 'approve') ? !!(r.requireProof && r.proofStatus !== 'submitted') : _awaitProof;
+    var okBtnLabel = (r._kind === 'approve') ? t(_needWhy ? 'pending.btn.approveWaive' : 'pending.btn.approve') : (_awaitProof ? t('pending.btn.waiveApprove') : t('pending.btn.verify'));
     var rejectBtnLabel = (r._kind === 'approve') ? t('pending.btn.reject') : (_awaitProof ? t('pending.btn.rejectLeave') : t('pending.btn.rejectProof'));
     var _rejectDecision = _awaitProof ? 'reject_leave' : 'rejected_at_review';
     html += '<div class="card" style="padding:12px;">'
@@ -2091,9 +2138,11 @@ function renderPending() {
       +   '</div>'
       +   '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">'
       +     '<button onclick="showPendingDetail(\'' + r.requestId + '\',\'' + r._kind + '\')" class="btn-secondary" style="padding:8px;font-size:12px;border-radius:5px;">' + t('pending.btn.detail') + '</button>'
-      +     '<button onclick="onPendingApprove(\'' + r.requestId + '\',\'' + r._kind + '\',this)" style="padding:8px;font-size:12px;border:none;border-radius:5px;background:#06C755;color:white;font-weight:600;">' + okBtnLabel + '</button>'
+      +     '<button onclick="onPendingApprove(\'' + r.requestId + '\',\'' + r._kind + '\',this,' + (_needWhy ? 1 : 0) + ')" style="padding:8px;font-size:12px;border:none;border-radius:5px;background:#06C755;color:white;font-weight:600;">' + okBtnLabel + '</button>'
       +     '<button onclick="openRejectModal(\'' + r._kind + '\',\'' + r.requestId + '\',\'' + _rejectDecision + '\')" style="padding:8px;font-size:12px;border:none;border-radius:5px;background:#D85A30;color:white;font-weight:600;">' + rejectBtnLabel + '</button>'
       +   '</div>'
+      // v1.0.539 B：待補件的單可以延長補件期限
+      +   (_awaitProof ? '<button id="extBtn_' + r.requestId + '" onclick="onPendingExtend(\'' + r.requestId + '\',\'' + String(r.proofDeadline || '').replace(/[^0-9-]/g, '') + '\',this)" style="margin-top:6px;width:100%;padding:8px;font-size:12px;border:none;border-radius:5px;background:#1976d2;color:white;font-weight:600;">' + t('pending.btn.extend') + (r.proofDeadline ? '（' + escapeHtml(r.proofDeadline) + '）' : '') + '</button>' : '')
       // v1.0.152：第一段審核加「暫予准假待補件」第三鈕（allow_conditional 關掉的假別不顯示）
       +   ((r._kind === 'approve' && r.allowConditional !== false)
           ? '<button onclick="onPendingConditional(\'' + r.requestId + '\',\'' + r.endDate + '\',this)" style="margin-top:6px;width:100%;padding:8px;font-size:12px;border:none;border-radius:5px;background:#F59E0B;color:white;font-weight:600;">' + t('pending.btn.conditional') + (r.requireProof ? ' ★' : '') + '</button>'
@@ -2184,16 +2233,22 @@ function showPendingDetail(requestId, kind) {
   alert(msg);
 }
 
-async function onPendingApprove(requestId, kind, btn) {
+async function onPendingApprove(requestId, kind, btn, needReason) {
   if (!SESSION || !SESSION.idToken) return;
-  if (!confirm(t(kind === 'approve' ? 'pending.confirm.approve' : 'pending.confirm.verify'))) return;
+  var why = '';
+  if (needReason) {   // v1.0.539 A：免證明直接准假要填理由（後端也擋）
+    why = prompt(t('pending.waiveReasonPrompt'), '');
+    if (why === null) return;
+    why = String(why).trim();
+    if (!why) { alert(t('pending.waiveReasonRequired')); return; }
+  } else if (!confirm(t(kind === 'approve' ? 'pending.confirm.approve' : 'pending.confirm.verify'))) return;
   btn.disabled = true;
   try {
     var res;
     if (kind === 'approve') {
-      res = await rpc('webLiffApproveLeave', [SESSION.idToken, requestId, 'approved', '']);
+      res = await rpc('webLiffApproveLeave', [SESSION.idToken, requestId, 'approved', why]);
     } else {
-      res = await rpc('webLiffProofReview', [SESSION.idToken, requestId, 'verified', '']);
+      res = await rpc('webLiffProofReview', [SESSION.idToken, requestId, 'verified', why]);
     }
     if (!res || !res.success) {
       alert((res && res.message) || 'fail');
@@ -2220,13 +2275,13 @@ async function onPendingConditional(requestId, endDate, btn) {
   }
   var baseEnd = (endDate && /^\d{4}-\d{2}-\d{2}$/.test(endDate)) ? endDate : new Date().toISOString().slice(0, 10);
   var def = addDays(baseEnd, 3);
-  var ans = prompt(t('pending.cond.prompt').replace('{def}', def), '3');
+  var ans = prompt(t('pending.cond.prompt').replace('{def}', t('pending.cond.defWork')), '');   // v1.0.539 B：留空＝請假結束後第 3 個上班日（後端依行事曆算）
   if (ans === null) return;
   ans = String(ans).trim();
   var deadline;
   if (/^\d{4}-\d{2}-\d{2}$/.test(ans)) deadline = ans;
   else if (/^\d+$/.test(ans)) deadline = addDays(baseEnd, parseInt(ans, 10));
-  else if (ans === '') deadline = def;
+  else if (ans === '') deadline = '';
   else { alert(t('pending.cond.badInput')); return; }
   var note = prompt(t('pending.cond.notePrompt'), '') || '';
   btn.disabled = true;
@@ -2236,6 +2291,49 @@ async function onPendingConditional(requestId, endDate, btn) {
     alert(t('pending.cond.done') + ' ' + (res.data && res.data.proofDeadline ? res.data.proofDeadline : deadline));
     loadPendingTab(true);
   } catch (e) { alert(e.message || e); btn.disabled = false; }
+}
+
+// v1.0.539 B：延長補件期限（待簽清單的按鈕、或主管通知裡的連結 ?ext=單號）
+async function onPendingExtend(requestId, curDeadline, btn) {
+  if (!SESSION || !SESSION.idToken) return;
+  var base = /^\d{4}-\d{2}-\d{2}$/.test(String(curDeadline || '')) ? String(curDeadline) : new Date().toISOString().slice(0, 10);
+  var p = base.split('-'), d = new Date(+p[0], (+p[1]) - 1, (+p[2]) + 3);
+  var sug = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  var nd = prompt(t('pending.extendPrompt') + (curDeadline ? '（' + curDeadline + '）' : ''), sug);
+  if (nd === null) return;
+  nd = String(nd).trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(nd)) { alert(t('pending.badDate')); return; }
+  var note = prompt(t('pending.extendNote'), '');
+  if (note === null) return;
+  note = String(note).trim();
+  if (!note) { alert(t('pending.extendNoteRequired')); return; }   // HUGO 12-02 17:15 第 2 點：原因必填（後端也擋）
+  if (btn) btn.disabled = true;
+  try {
+    var res = await rpc('webLiffProofExtendDeadline', [SESSION.idToken, requestId, nd, note]);
+    if (!res || !res.success) { alert((res && res.message) || 'fail'); if (btn) btn.disabled = false; return; }
+    alert(t('pending.extendDone') + ' ' + res.data.newDeadline);
+    loadPendingTab(true);
+  } catch (e) { alert(e.message || e); if (btn) btn.disabled = false; }
+}
+// 主管通知的連結 liff.line.me/<id>?ext=<單號>：LINE 會把參數帶成 ?ext=…，或包在 liff.state 裡
+function _liffDeepExtId() {
+  try {
+    var q = new URLSearchParams(location.search);
+    var v = q.get('ext');
+    if (!v && q.get('liff.state')) { var s = decodeURIComponent(q.get('liff.state')); var m = /[?&]ext=([^&#]+)/.exec(s); if (m) v = decodeURIComponent(m[1]); }
+    return (v && /^[A-Za-z0-9_-]{4,64}$/.test(v)) ? v : '';
+  } catch (e) { return ''; }
+}
+function _liffHandleDeepExt() {
+  var rid = _liffDeepExtId();
+  if (!rid || window._DEEP_EXT_DONE) return;
+  window._DEEP_EXT_DONE = true;
+  var seconds = (PENDING_BUNDLE && PENDING_BUNDLE.secondStage && PENDING_BUNDLE.secondStage.requests) || [];
+  var r = null;
+  seconds.forEach(function (x) { if (String(x.requestId) === rid && (x.proofStatus === 'pending_proof' || x.proofStatus === 'rejected_at_review')) r = x; });
+  try { switchTab('pending'); } catch (e0) {}
+  if (!r) { alert(t('pending.extNotFound')); return; }
+  setTimeout(function () { onPendingExtend(rid, r.proofDeadline || '', document.getElementById('extBtn_' + rid)); }, 300);
 }
 
 function openRejectModal(kind, requestId, proofDecision) {
@@ -2260,7 +2358,15 @@ async function submitRejectModal(btn) {
     if (REJECT_CTX.kind === 'approve') {
       res = await rpc('webLiffApproveLeave', [SESSION.idToken, REJECT_CTX.requestId, 'rejected', note]);
     } else {
-      res = await rpc('webLiffProofReview', [SESSION.idToken, REJECT_CTX.requestId, (REJECT_CTX.proofDecision || 'rejected_at_review'), note]);
+      var _dec = (REJECT_CTX.proofDecision || 'rejected_at_review'), _nd = '';
+      if (_dec === 'rejected_at_review') {   // v1.0.539 B：退回補件要重新給期限
+        var _d3 = new Date(); _d3.setDate(_d3.getDate() + 3);
+        _nd = prompt(t('pending.newDeadlinePrompt'), _d3.getFullYear() + '-' + String(_d3.getMonth() + 1).padStart(2, '0') + '-' + String(_d3.getDate()).padStart(2, '0'));
+        if (_nd === null) { btn.disabled = false; return; }
+        _nd = String(_nd).trim();
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(_nd)) { btn.disabled = false; alert(t('pending.badDate')); return; }
+      }
+      res = await rpc('webLiffProofReview', [SESSION.idToken, REJECT_CTX.requestId, _dec, note, _nd]);
     }
     btn.disabled = false;
     if (!res || !res.success) { alert((res && res.message) || 'fail'); return; }
@@ -2351,7 +2457,7 @@ async function submitProofModal(btn) {
     var res = await rpc('webLiffUpdateProofData', [SESSION.idToken, reqId, proofData]);
     btn.disabled = false; btn.textContent = _lbl;
     if (!res || !res.success) { alert((res && res.message) || 'fail'); return; }
-    alert(u.failed.length ? _pfFailMsg(u.failed) : t('pf.saved'));
+    alert(u.failed.length ? _pfFailMsg(u.failed) : t((res.data && res.data.needFile) ? 'pf.needFile' : 'pf.saved'));   // v1.0.539
     PROOF_MODAL_DIRTY = true;
     if (PROOF_MODAL_REQID === reqId || PROOF_MODAL_REQID === null) closeProofModal();   // 送出途中已經關掉又開了別張 ⇒ 不去關那張（它關的時候會重新整理）
   } catch (e) { btn.disabled = false; btn.textContent = _lbl; alert(e.message || e); }
