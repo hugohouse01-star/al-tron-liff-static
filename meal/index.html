@@ -49,6 +49,7 @@
   .su-grp { margin: 6px 0; } .su-grp .b { margin: 2px 4px 2px 0; }
   .su-cand { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 6px 0; border-bottom: 1px solid var(--gray-100); } .su-cand.mine { background: var(--primary-light); }
   .su-cand > .muted { grid-column: 1; } .su-cand > .b, .su-cand > .badge { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .su-cand .su-mb { min-height: 32px; font-size: 13px; padding: 2px 10px; margin-left: 4px; } .su-menu { background: var(--gray-50); border-radius: 8px; padding: 8px 10px; margin: 4px 0 8px; } .su-intro { margin: 0 0 6px; line-height: 1.6; }
   #toast { position: fixed; left: 12px; right: 12px; bottom: 16px; z-index: 20; background: #111827; color: #fff; border-radius: 10px; padding: 10px 12px; display: none; }
   #toast.err { background: #b91c1c; }
   #ask { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,.4); display: flex; align-items: flex-end; justify-content: center; }
@@ -62,6 +63,6 @@
 <div id="toast"></div>
 <div id="ask" hidden><div class="box" role="dialog" aria-modal="true"><b id="askTitle"></b><div id="askMsg"></div><div class="bar"><button type="button" class="b" id="askNo">取消</button><button type="button" class="b p" id="askOk">確定</button></div></div></div>
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
-<script src="boot.js?b=4"></script>
+<script src="boot.js?b=5"></script>
 </body>
 </html>
