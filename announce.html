@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>公告確認 AL-TRON</title>
 <!--
-  AL-TRON 公告中心 員工回簽頁（announce.html, static-ann-1.0.0）
+  AL-TRON 公告中心 員工回簽頁（announce.html, static-ann-1.1.0）
   - 個人 token 連結（?t=...），token 即身分，免登入、不走 liff.init
   - 後端：Portal /exec  action=annPage / annConfirm（text/plain POST 免 CORS preflight）
   - 三語 zh/en/th，預設用後端回傳的對象語言，可手動切換
@@ -23,6 +23,8 @@
   .meta { font-size:12px; color:#7688a0; margin-top:8px; line-height:1.6; }
   .meta .dl { color:#c0392b; font-weight:700; }
   .body { font-size:14.5px; line-height:1.75; margin-top:14px; white-space:pre-wrap; word-break:break-word; }
+  .photos { margin-top:14px; display:grid; gap:8px; }
+  .photos img { width:100%; border-radius:10px; display:block; background:#eef2f7; aspect-ratio:4/3; object-fit:contain; }   /* 先留高度：照片陸續載入時選項不會往下跳 */
   .opts { margin-top:16px; }
   .opt { display:flex; gap:10px; align-items:flex-start; border:1.5px solid #d5dfec; border-radius:12px; padding:12px; margin-bottom:10px; cursor:pointer; min-height:44px; }
   .opt.sel { border-color:#1451b8; background:#eef4ff; }
@@ -52,7 +54,7 @@
     </div>
   </div>
   <div id="app"><div class="loading" id="loading">載入中… Loading… กำลังโหลด…</div></div>
-  <div class="foot">AL-TRON Announce · static-ann-1.0.0</div>
+  <div class="foot">AL-TRON Announce · static-ann-1.1.0</div>
 </div>
 <script>
 var GAS_URL = 'https://script.google.com/macros/s/AKfycby5Yk0sPCZiYfKPmwfeSI7eyGI7SA4f5Ecduk_H3ZihwHn8k5jsvbL6_-IUf61MVREqeg/exec';
@@ -134,6 +136,8 @@ function render() {
   html += '<div class="title">' + esc(title) + '</div>';
   html += '<div class="meta">' + esc(ME.name) + ' · <span class="dl">' + T('deadline') + '：' + esc(ANN.deadline) + '</span>' + (closed || !canAct ? ' ' + T('readonly') : '') + '</div>';
   if (body) html += '<div class="body">' + esc(body) + '</div>';
+  var ph = (ANN.photos || []).filter(function (x) { return x && /^https:\/\/lh3\.googleusercontent\.com\/d\/[A-Za-z0-9_-]+=s\d+$/.test(x.full) && /^https:\/\/lh3\.googleusercontent\.com\/d\/[A-Za-z0-9_-]+=s\d+$/.test(x.thumb); });   // static-ann-1.1.0：公告附照片（只收 lh3 圖片網址）
+  if (ph.length) html += '<div class="photos">' + ph.map(function (x) { return '<a href="' + esc(x.full) + '" target="_blank" rel="noopener"><img src="' + esc(x.thumb) + '" alt="" loading="lazy"></a>'; }).join('') + '</div>';
 
   // 狀態列
   if (confirmed) {
