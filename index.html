@@ -371,7 +371,7 @@
 // === 配置 =============================================================
 var LIFF_ID = '2010088139-PM556AZ4';
 var GAS_URL = 'https://script.google.com/macros/s/AKfycbzbCn4L5zHXZREPRqS1Yq07NxX3iYHocuOVIpKc7gVcP6my8jLE8yMkA3tWWUG7qgobQA/exec';
-var APP_VERSION = 'static-1.0.34';  // v1.0.539 配套:需證明假別直接准假要理由、退回補件給新期限、延長補件期限（含通知連結 ?ext=）。舊註：  // v1.0.538 配套:主管卡片婚假使用期限提醒。v1.0.536 配套:主管卡片餘額列、親屬欄位、假別與角色名稱修正。v1.0.525 配套:證明可以放多個檔(最多 10 個、每個 10 MB);補證明改成追加;還沒覆核通過可以拿掉;歷程看得到自己傳的檔
+var APP_VERSION = 'static-1.0.35';  // v1.0.542 配套:主管卡片同一事件前次證明＋沿用按鈕（再確認）、歷程顯示沿用。舊註：  // v1.0.539 配套:需證明假別直接准假要理由、退回補件給新期限、延長補件期限（含通知連結 ?ext=）。舊註：  // v1.0.538 配套:主管卡片婚假使用期限提醒。v1.0.536 配套:主管卡片餘額列、親屬欄位、假別與角色名稱修正。v1.0.525 配套:證明可以放多個檔(最多 10 個、每個 10 MB);補證明改成追加;還沒覆核通過可以拿掉;歷程看得到自己傳的檔
 // ======================================================================
 
 // 1.11y.24：warmup ping — 在 LIFF SDK init 同時觸發 GAS 預熱
@@ -523,6 +523,13 @@ var I18N_DICTS = {
     'pending.btn.rejectProof': '退證明',
     'pending.btn.waiveApprove': '免證明准假',
     'pending.btn.approveWaive': '直接准假（填理由）',
+    'pending.reuse.label': '同一事件前次證明',
+    'pending.reuse.src': '{id}（{date} 核准）',
+    'pending.reuse.more': '另有：{ids}',
+    'pending.btn.reuseApprove': '📎 沿用前次證明准假',
+    'pending.btn.reuseVerify': '📎 沿用前次證明通過',
+    'pending.confirm.reuse': '確定沿用 {id} 的證明？\n這張單不用再補件、不用寫理由，簽核備註會記下沿用的單號。',
+    'history.reuseFrom': '沿用 {id} 的證明',
     'pending.waiveReasonPrompt': '這個假別需要證明、還沒附。\n特殊狀況要直接准假，請填理由（會記在稽核紀錄）：',
     'pending.waiveReasonRequired': '要直接准假一定要填理由；不然請按「暫予准假」讓同仁補件',
     'pending.cond.defWork': '請假結束後第 3 個上班日；那天已經過了就用今天起第 3 個上班日（留空就用這個；自己填最晚今天起 30 天）',
@@ -691,6 +698,13 @@ var I18N_DICTS = {
     'pending.btn.rejectProof': 'Reject proof',
     'pending.btn.waiveApprove': 'Approve (no proof)',
     'pending.btn.approveWaive': 'Approve w/o proof (reason)',
+    'pending.reuse.label': 'Proof already given (same event)',
+    'pending.reuse.src': '{id} (approved {date})',
+    'pending.reuse.more': 'Also: {ids}',
+    'pending.btn.reuseApprove': '📎 Approve using earlier proof',
+    'pending.btn.reuseVerify': '📎 Accept earlier proof',
+    'pending.confirm.reuse': 'Use the proof of {id} for this request?\nNo further proof or reason is needed; the request number is noted.',
+    'history.reuseFrom': 'Uses proof of {id}',
     'pending.waiveReasonPrompt': 'This leave type requires proof and none is attached.\nTo approve anyway, enter a reason (kept in the audit log):',
     'pending.waiveReasonRequired': 'A reason is required; otherwise use Conditional so the employee uploads proof',
     'pending.cond.defWork': '3rd working day after the leave ends; if that has passed, the 3rd working day from today (used when left blank; a date you enter can be at most 30 days ahead)',
@@ -858,6 +872,13 @@ var I18N_DICTS = {
     'pending.btn.verify': 'รับรอง',
     'pending.btn.waiveApprove': 'อนุมัติ (ไม่ต้องหลักฐาน)',
     'pending.btn.approveWaive': 'อนุมัติไม่มีหลักฐาน (ระบุเหตุผล)',
+    'pending.reuse.label': 'หลักฐานที่ส่งแล้ว (เหตุการณ์เดียวกัน)',
+    'pending.reuse.src': '{id} (อนุมัติ {date})',
+    'pending.reuse.more': 'ยังมี: {ids}',
+    'pending.btn.reuseApprove': '📎 อนุมัติโดยใช้หลักฐานเดิม',
+    'pending.btn.reuseVerify': '📎 ใช้หลักฐานเดิม',
+    'pending.confirm.reuse': 'ใช้หลักฐานของ {id} สำหรับใบนี้?\nไม่ต้องส่งหลักฐานหรือระบุเหตุผลเพิ่ม ระบบจะบันทึกเลขที่ใบลา',
+    'history.reuseFrom': 'ใช้หลักฐานของ {id}',
     'pending.waiveReasonPrompt': 'ประเภทการลานี้ต้องมีหลักฐาน และยังไม่มี\nหากจะอนุมัติเลย กรุณาระบุเหตุผล (บันทึกไว้ในประวัติ):',
     'pending.waiveReasonRequired': 'ต้องระบุเหตุผล มิฉะนั้นกรุณาใช้อนุมัติชั่วคราวให้พนักงานส่งหลักฐาน',
     'pending.cond.defWork': 'วันทำงานที่ 3 หลังสิ้นสุดการลา ถ้าผ่านไปแล้วใช้วันทำงานที่ 3 นับจากวันนี้ (ใช้ค่านี้ถ้าเว้นว่าง ถ้ากรอกเองไม่เกิน 30 วัน)',
@@ -1029,8 +1050,8 @@ var ACTION_MAP = {
   'webLiffMonthlyAttendance':        { action: 'monthlyAttendance', params: ['idToken', 'yearMonth'] },
   'webLiffTodayStatus':              { action: 'todayStatus',       params: ['idToken'] },
   'webLiffApprovalBundle':           { action: 'approvalBundle',    params: ['idToken'] },
-  'webLiffApproveLeave':             { action: 'approveLeave',      params: ['idToken', 'requestId', 'decision', 'note', 'conditionalDeadline'] },
-  'webLiffProofReview':              { action: 'proofReview',       params: ['idToken', 'requestId', 'decision', 'note', 'newDeadline'] },
+  'webLiffApproveLeave':             { action: 'approveLeave',      params: ['idToken', 'requestId', 'decision', 'note', 'conditionalDeadline', 'reuseFrom'] },   // v1.0.542 +reuseFrom
+  'webLiffProofReview':              { action: 'proofReview',       params: ['idToken', 'requestId', 'decision', 'note', 'newDeadline', 'reuseFrom'] },   // v1.0.542 +reuseFrom
   'webLiffProofExtendDeadline':      { action: 'proofExtend',       params: ['idToken', 'requestId', 'newDeadline', 'note'] },   // v1.0.539
   'webLiffUpdateProofData':          { action: 'updateProofData',   params: ['idToken', 'requestId', 'proofData'] },
   'webLiffUploadProofFile':          { action: 'uploadProofFile',   params: ['idToken', 'requestId', 'fileObj'] },
@@ -1258,7 +1279,7 @@ var APPLY_LEAVE_TYPES = null;
 var APPLY_LEAVE_TYPES_LOADING = false;
 var ANNUAL_SPECIAL = false;  // v1.0.158：外籍特休特殊規則(0.5h 最小單位 + 可借支)
 var ANNUAL_WAIVE_ACTIVE = false;  // v1.0.264：後台「特休申請門檻臨時放寬」開啟中 → 前端也跳過提前天數/最少時數檢查
-var _LIFF_BUILD = 'static-1.0.34';  // build marker(強制 GitHub Pages 重新 build)
+var _LIFF_BUILD = 'static-1.0.35';  // build marker(強制 GitHub Pages 重新 build)
 var DELEGATE_LIST_LOADED = false;
 // v1.0.525：證明可以放多個檔（最多 10 個、每個 10 MB；伺服器會再擋一次）。拍照、選檔都加進清單，每個有 ✕。
 var PF_MAX_FILES = 10, PF_MAX_BYTES = 10 * 1024 * 1024;
@@ -1759,6 +1780,7 @@ function renderHistory(requests) {
       else if (r.proofStatus === 'verified') subBadge = '<div style="font-size:11px;color:#4caf50;">' + t('history.proof.verified') + '</div>';
       else if (r.proofStatus === 'rejected_at_review') subBadge = '<div style="font-size:11px;color:#f44336;">' + t('history.proof.rejected') + '</div>';
     }
+    if (r.proofReuse && r.proofReuse.requestId) subBadge += '<div style="font-size:11px;color:#2e7d32;">📎 ' + _pendAttr(t('history.reuseFrom', { id: r.proofReuse.requestId })) + ' ' + (r.proofReuse.files || []).map(function (f) { return '<a href="' + _pendAttr(f.viewUrl || '') + '" target="_blank" rel="noopener">' + _pendAttr(f.fileName || '📄') + '</a>'; }).join('、') + '</div>';   // v1.0.542
     if (needProof) {
       if (_pfFiles.length) subBadge += '<div style="font-size:11px;color:#555;margin-top:4px;">' + t('pf.nFiles', { n: _pfFiles.length }) + '</div>';
       subBadge += '<button onclick="openProofModal(\'' + r.requestId + '\')" style="margin-top:6px;padding:6px 10px;font-size:12px;border:1px solid #06C755;background:white;color:#06C755;border-radius:5px;cursor:pointer;">' + t('pf.btn') + '</button>';
@@ -2130,6 +2152,7 @@ function renderPending() {
       +     '<div>📌 ' + escapeHtml(leaveName) + '｜' + fmtLeaveDur(hours) + '</div>'
       +     (r.annualRemainingAfter != null ? '<div>💰 ' + t('apply.balanceAfter') + fmtBalDays(r.annualRemainingAfter) + '</div>' : '')
       +     _pendKinBalHtml(r)   // v1.0.536：親屬與其他假別的餘額列
+      +     _pendReuseHtml(r)   // v1.0.542：同一事件前次證明
       +     '<div>📅 ' + escapeHtml(dateLine) + '</div>'
       +     (r.reason ? '<div>💬 ' + escapeHtml(r.reason) + '</div>' : '')
       +     ((r.ackSummary && r.ackSummary.total > 0) ? '<div style="color:' + (r.ackSummary.confirmed >= r.ackSummary.total ? '#2e7d32' : '#f57c00') + ';">' + (r.ackSummary.confirmed >= r.ackSummary.total ? '✅ ' : '⏳ ') + t('ack.statusLabel') + ' ' + r.ackSummary.confirmed + '/' + r.ackSummary.total + ((r.ackSummary.pending && r.ackSummary.pending.length) ? '（' + t('ack.pendingLabel') + '：' + r.ackSummary.pending.map(escapeHtml).join('、') + '）' : '') + '</div>' : '')
@@ -2141,6 +2164,8 @@ function renderPending() {
       +     '<button onclick="onPendingApprove(\'' + r.requestId + '\',\'' + r._kind + '\',this,' + (_needWhy ? 1 : 0) + ')" style="padding:8px;font-size:12px;border:none;border-radius:5px;background:#06C755;color:white;font-weight:600;">' + okBtnLabel + '</button>'
       +     '<button onclick="openRejectModal(\'' + r._kind + '\',\'' + r.requestId + '\',\'' + _rejectDecision + '\')" style="padding:8px;font-size:12px;border:none;border-radius:5px;background:#D85A30;color:white;font-weight:600;">' + rejectBtnLabel + '</button>'
       +   '</div>'
+      // v1.0.542：同一事件沿用前次證明（這張自己沒附證明時才有）
+      +   (_pendReuseOk(r) ? '<button onclick="onPendingReuse(\'' + _pendRid(r.requestId) + '\',\'' + _pendRid(r.reuseCands[0].requestId) + '\',\'' + (r._kind === 'approve' ? 'approve' : 'proof') + '\',this)" style="margin-top:6px;width:100%;padding:8px;font-size:12px;border:none;border-radius:5px;background:#2e7d32;color:white;font-weight:600;">' + t(r._kind === 'approve' ? 'pending.btn.reuseApprove' : 'pending.btn.reuseVerify') + '</button>' : '')
       // v1.0.539 B：待補件的單可以延長補件期限
       +   (_awaitProof ? '<button id="extBtn_' + r.requestId + '" onclick="onPendingExtend(\'' + r.requestId + '\',\'' + String(r.proofDeadline || '').replace(/[^0-9-]/g, '') + '\',this)" style="margin-top:6px;width:100%;padding:8px;font-size:12px;border:none;border-radius:5px;background:#1976d2;color:white;font-weight:600;">' + t('pending.btn.extend') + (r.proofDeadline ? '（' + escapeHtml(r.proofDeadline) + '）' : '') + '</button>' : '')
       // v1.0.152：第一段審核加「暫予准假待補件」第三鈕（allow_conditional 關掉的假別不顯示）
@@ -2231,6 +2256,33 @@ function showPendingDetail(requestId, kind) {
     if (r.proofData.note) msg += t('pending.det.proofNote') + ': ' + r.proofData.note + '\n';
   }
   alert(msg);
+}
+
+// v1.0.542（HUGO 2026-12-09）：同一事件沿用前次證明 —— 候選由後端嚴格比對算好（只給簽核人），這裡只顯示＋按鈕
+function _pendRid(x) { return String(x == null ? '' : x).replace(/[^A-Za-z0-9_-]/g, ''); }
+function _pendAttr(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+function _pendReuseOk(r) {
+  if (!r || !r.reuseCands || !r.reuseCands.length) return false;
+  return (r._kind === 'approve') ? (r.proofStatus !== 'submitted') : (r.proofStatus === 'pending_proof' || r.proofStatus === 'rejected_at_review');
+}
+function _pendReuseHtml(r) {
+  var c = r && r.reuseCands;
+  if (!c || !c.length) return '';
+  var links = (c[0].files || []).map(function (f) { return '<a href="' + _pendAttr(f.viewUrl || '') + '" target="_blank" rel="noopener">' + _pendAttr(f.fileName || '📄') + '</a>'; }).join('、');
+  return '<div style="color:#2e7d32;">📎 ' + _pendAttr(t('pending.reuse.label')) + '：' + links + ' ' + _pendAttr(c[0].decidedDate ? t('pending.reuse.src', { id: c[0].requestId, date: c[0].decidedDate }) : c[0].requestId)
+    + (c.length > 1 ? '<br><span style="color:#777;">' + _pendAttr(t('pending.reuse.more', { ids: c.slice(1).map(function (x) { return x.requestId; }).join('、') })) + '</span>' : '') + '</div>';
+}
+async function onPendingReuse(requestId, srcId, kind, btn) {
+  if (!SESSION || !SESSION.idToken) return;
+  if (!confirm(t('pending.confirm.reuse', { id: srcId }))) return;   // HUGO 12-09：按沿用要再確認一次
+  btn.disabled = true;
+  try {
+    var res = (kind === 'approve')
+      ? await rpc('webLiffApproveLeave', [SESSION.idToken, requestId, 'approved', '', '', srcId])
+      : await rpc('webLiffProofReview', [SESSION.idToken, requestId, 'verified', '', '', srcId]);
+    if (!res || !res.success) { alert((res && res.message) || 'fail'); btn.disabled = false; return; }
+    loadPendingTab(true);
+  } catch (e) { alert(e.message || e); btn.disabled = false; }
 }
 
 async function onPendingApprove(requestId, kind, btn, needReason) {
