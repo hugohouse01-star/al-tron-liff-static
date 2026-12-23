@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.line-scdn.net https://*.line-scdn.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.line-scdn.net; connect-src https://script.google.com https://script.googleusercontent.com https://*.line.me https://*.line-scdn.net https://*.line-apps.com; font-src 'self'; frame-src https://*.line.me https://*.line-scdn.net; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>鋁創賓果</title>
+<meta property="og:title" content="鋁創賓果">
+<meta property="og:description" content="填賓果卡、看現場抽號、剩餘獎項">
+<!-- 鋁創賓果 LINE 頁（event-liff-1）。外殼：LINE 的 LIFF 程式 → boot.js → rules-<n>.js＋app-<n>.js。外面來的字一律 textContent；不寫內嵌 script。 -->
+<style>
+  :root { --red: #b91c1c; --red-d: #7f1d1d; --gold: #f59e0b; --gold-l: #fef3c7; --ink: #1f2937; --mute: #6b7280; --line: #e5e7eb; --ok: #15803d; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fdf6ec; color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Noto Sans Thai", "Microsoft JhengHei", sans-serif; font-size: 16px; -webkit-text-size-adjust: 100%; }
+  [hidden] { display: none !important; }
+  header.top { position: sticky; top: 0; z-index: 5; background: var(--red); color: #fff; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  header.top b { font-size: 17px; } header.top #who { font-size: 13px; opacity: .9; }
+  main { padding: 10px 12px 110px; max-width: 680px; margin: 0 auto; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin: 0 0 10px; }
+  .card h3 { font-size: 16px; margin: 0 0 8px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .muted { color: var(--mute); font-size: 13px; font-weight: 400; }
+  .empty { text-align: center; color: var(--mute); padding: 40px 12px; line-height: 1.8; }
+  .hint { background: #eff6ff; border-radius: 8px; padding: 8px 10px; margin: 0 0 10px; font-size: 14px; line-height: 1.6; }
+  .hint.warn { background: #fee2e2; color: var(--red-d); white-space: pre-line; }
+  .win { background: var(--gold-l); border: 2px solid var(--gold); border-radius: 12px; padding: 12px; margin: 0 0 10px; line-height: 1.6; }
+  .win b { font-size: 18px; }
+  .b { font: inherit; min-height: 44px; padding: 8px 14px; border-radius: 10px; border: 1px solid #d1d5db; background: #fff; color: var(--ink); }
+  .b.p { background: var(--red); border-color: var(--red); color: #fff; font-weight: 600; } .b.w { width: 100%; }
+  .b.s { min-height: 36px; padding: 4px 10px; font-size: 14px; } .b:disabled { opacity: .45; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+  .bar .b { flex: 1 1 auto; }
+  .tabs { display: flex; gap: 4px; margin: 0 0 10px; overflow-x: auto; }
+  .tab { font: inherit; flex: 1 0 auto; border: 0; background: transparent; padding: 10px 12px; min-height: 44px; border-bottom: 3px solid transparent; color: var(--mute); }
+  .tab.on { border-bottom-color: var(--red); color: var(--red); font-weight: 700; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .bc { border: 1px solid var(--line); border-radius: 10px; padding: 8px; background: #fff; }
+  .bc.near { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold-l); }
+  .bc .cap { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; margin-bottom: 6px; } .bc .cap b { font-size: 16px; color: var(--red); }
+  .g5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; }
+  .c { font: inherit; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #f3f4f6; font-size: 14px; border: 1px solid transparent; padding: 0; color: var(--ink); min-width: 0; }
+  .c.hit { background: #fecaca; color: var(--red-d); font-weight: 700; } .c.done { background: var(--red); color: #fff; } .c.want { background: var(--gold-l); border: 2px dashed var(--gold); font-weight: 700; } .c.last { outline: 3px solid var(--gold); }
+  .ed .c { font-size: 20px; } .ed .c.sel { border: 3px solid var(--red); background: #fff; }
+  .pad { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin-top: 12px; }
+  .pad .c { font-size: 15px; background: #fff; border: 1px solid #d1d5db; } .pad .c:disabled { background: #e5e7eb; color: #9ca3af; border-color: transparent; } .pad .c.on:disabled { background: var(--red); color: #fff; opacity: 1; } .pad .c.pick { background: var(--gold); border-color: var(--gold); font-weight: 700; }
+  .big { display: flex; align-items: center; gap: 14px; }
+  .ball { width: 84px; height: 84px; flex: none; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 12%, var(--gold) 45%, #b45309); color: #fff; font-size: 38px; font-weight: 800; display: flex; align-items: center; justify-content: center; text-shadow: 0 1px 3px rgba(0,0,0,.45); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; } .chip { min-width: 34px; text-align: center; padding: 3px 8px; border-radius: 999px; background: #f3f4f6; font-size: 14px; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid #f3f4f6; } .row:first-of-type { border-top: 0; }
+  .row .l { min-width: 0; } .row .r { flex: none; text-align: right; } .row.out { opacity: .45; }
+  .row img { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; flex: none; } .row .g { flex: 1; min-width: 0; }
+  .pz { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .pz .b.on { background: var(--gold); border-color: var(--gold); font-weight: 700; }
+  .sync { font-size: 13px; padding: 6px 10px; border-radius: 8px; background: #dcfce7; color: #166534; margin-bottom: 10px; } .sync.q { background: var(--gold-l); color: #92400e; } .sync.x { background: #fee2e2; color: var(--red-d); }
+  .stick { position: fixed; left: 0; right: 0; bottom: 0; z-index: 8; background: #fff; border-top: 1px solid var(--line); padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); } .stick > div { max-width: 656px; margin: 0 auto; display: flex; gap: 8px; } .stick .b { flex: 1; min-height: 52px; }
+  label.ck { display: flex; align-items: center; gap: 10px; min-height: 44px; border-top: 1px solid #f3f4f6; } label.ck input { width: 20px; height: 20px; }
+  select, input[type=number] { font: inherit; font-size: 16px; min-height: 44px; width: 100%; padding: 8px; border: 1px solid #d1d5db; border-radius: 10px; background: #fff; }
+  #toast { position: fixed; left: 12px; right: 12px; bottom: 84px; z-index: 40; background: #111827; color: #fff; border-radius: 10px; padding: 12px; display: none; text-align: center; } #toast.err { background: var(--red-d); }
+  #dlg { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,.45); display: flex; align-items: flex-end; justify-content: center; }
+  #dlg .box { background: #fff; width: 100%; max-width: 680px; max-height: 88vh; overflow-y: auto; border-radius: 16px 16px 0 0; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); }
+  #dlg h3 { margin: 0 0 8px; } #dlg .msg { white-space: pre-wrap; line-height: 1.6; }
+</style>
+</head>
+<body>
+<header class="top"><b id="ttl">🎉 鋁創賓果</b><span id="who"></span></header>
+<main><div id="status" class="empty">載入中…</div><div id="root"></div></main>
+<div id="toast"></div>
+<div id="dlg" hidden><div class="box" role="dialog" aria-modal="true"><h3 id="dlgT"></h3><div id="dlgB"></div><div class="bar" id="dlgA"></div></div></div>
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script src="boot.js?b=1"></script>
+</body>
+</html>
