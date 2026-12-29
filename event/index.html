@@ -8,7 +8,9 @@
 <title>鋁創賓果</title>
 <meta property="og:title" content="鋁創賓果">
 <meta property="og:description" content="填賓果卡、看現場抽號、剩餘獎項">
-<!-- 鋁創賓果 LINE 頁（event-liff-1）。外殼：LINE 的 LIFF 程式 → boot.js → rules-<n>.js＋app-<n>.js。外面來的字一律 textContent；不寫內嵌 script。 -->
+<!-- 鋁創賓果 LINE 頁（event-liff-2）。外殼：LINE 的 LIFF 程式 → boot.js → rules-<n>.js＋app-<n>.js。外面來的字一律 textContent；不寫內嵌 script。 -->
+<link rel="preload" as="script" href="rules-2.js">
+<link rel="preload" as="script" href="app-2.js">
 <style>
   :root { --red: #b91c1c; --red-d: #7f1d1d; --gold: #f59e0b; --gold-l: #fef3c7; --ink: #1f2937; --mute: #6b7280; --line: #e5e7eb; --ok: #15803d; }
   * { box-sizing: border-box; }
@@ -43,6 +45,11 @@
   .ed .c { font-size: 20px; } .ed .c.sel { border: 3px solid var(--red); background: #fff; }
   .pad { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin-top: 12px; }
   .pad .c { font-size: 15px; background: #fff; border: 1px solid #d1d5db; } .pad .c:disabled { background: #e5e7eb; color: #9ca3af; border-color: transparent; } .pad .c.on:disabled { background: var(--red); color: #fff; opacity: 1; } .pad .c.pick { background: var(--gold); border-color: var(--gold); font-weight: 700; }
+  .pad.five { grid-template-columns: repeat(5, 1fr); gap: 6px; } .pad.five .c { aspect-ratio: auto; min-height: 50px; font-size: 21px; font-weight: 600; border-radius: 10px; }
+  .prog { height: 10px; border-radius: 999px; background: #f3f4f6; overflow: hidden; margin: 4px 0 8px; } .prog i { display: block; height: 100%; border-radius: 999px; background: var(--ok); }
+  .due { font-size: 15px; font-weight: 600; } .due.soon { color: var(--red); }
+  #status.upd { position: sticky; top: 54px; z-index: 4; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+  #root.wait { pointer-events: none; } #root.wait .b { opacity: .45; }
   .big { display: flex; align-items: center; gap: 14px; }
   .ball { width: 84px; height: 84px; flex: none; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 12%, var(--gold) 45%, #b45309); color: #fff; font-size: 38px; font-weight: 800; display: flex; align-items: center; justify-content: center; text-shadow: 0 1px 3px rgba(0,0,0,.45); }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; } .chip { min-width: 34px; text-align: center; padding: 3px 8px; border-radius: 999px; background: #f3f4f6; font-size: 14px; }
@@ -55,7 +62,7 @@
   .stick { position: fixed; left: 0; right: 0; bottom: 0; z-index: 8; background: #fff; border-top: 1px solid var(--line); padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); } .stick > div { max-width: 656px; margin: 0 auto; display: flex; gap: 8px; } .stick .b { flex: 1; min-height: 52px; }
   label.ck { display: flex; align-items: center; gap: 10px; min-height: 44px; border-top: 1px solid #f3f4f6; } label.ck input { width: 20px; height: 20px; }
   select, input[type=number] { font: inherit; font-size: 16px; min-height: 44px; width: 100%; padding: 8px; border: 1px solid #d1d5db; border-radius: 10px; background: #fff; }
-  #toast { position: fixed; left: 12px; right: 12px; bottom: 84px; z-index: 40; background: #111827; color: #fff; border-radius: 10px; padding: 12px; display: none; text-align: center; } #toast.err { background: var(--red-d); }
+  #toast { position: fixed; left: 12px; right: 12px; top: calc(6px + env(safe-area-inset-top)); z-index: 40; pointer-events: none; box-shadow: 0 4px 14px rgba(0,0,0,.3); background: #111827; color: #fff; border-radius: 10px; padding: 12px; display: none; text-align: center; } #toast.err { background: var(--red-d); }
   #dlg { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,.45); display: flex; align-items: flex-end; justify-content: center; }
   #dlg .box { background: #fff; width: 100%; max-width: 680px; max-height: 88vh; overflow-y: auto; border-radius: 16px 16px 0 0; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); }
   #dlg h3 { margin: 0 0 8px; } #dlg .msg { white-space: pre-wrap; line-height: 1.6; }
@@ -67,6 +74,6 @@
 <div id="toast"></div>
 <div id="dlg" hidden><div class="box" role="dialog" aria-modal="true"><h3 id="dlgT"></h3><div id="dlgB"></div><div class="bar" id="dlgA"></div></div></div>
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
-<script src="boot.js?b=1"></script>
+<script src="boot.js?b=2"></script>
 </body>
 </html>
